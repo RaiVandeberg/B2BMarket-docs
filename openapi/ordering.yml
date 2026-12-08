@@ -51,9 +51,9 @@ paths:
       parameters:
         - schema:
             type: string
-            example: "12345"
+            example: "John"
           in: query
-          name: document
+          name: firstName
           required: false
         - schema:
             type: string
@@ -63,7 +63,7 @@ paths:
           required: false
         - $ref: "#/components/parameters/page"
         - $ref: "#/components/parameters/size"
-        - $ref: "#/components/parameters/sort"
+        - $ref: "#/components/parameters/customerSort"
         - $ref: "#/components/parameters/direction"
       responses:
         200:
@@ -72,13 +72,13 @@ paths:
             application/json:
               schema:
                 allOf:
-                - $ref: "#/components/schemas/Page"
-                - type: object
-                properties:
-                  content:
-                    type: array
-                    items:
-                      $ref: "#/components/schemas/CustomerSummary"
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/CustomerSummary"
   /api/v1/customers/{customerId}:
     get:
       parameters:
@@ -439,6 +439,7 @@ components:
     page:
       schema:
         type: integer
+        default: 0
         example: 0
       name: page
       in: query
@@ -446,8 +447,20 @@ components:
     size:
       schema:
         type: integer
+        default: 15
         example: 5
       name: size
+      in: query
+      required: false
+    customerSort:
+      schema:
+        type: string
+        enum:
+          - REGISTERED_AT
+          - FIRST_NAME
+        default: REGISTERED_AT
+        example: "FIRST_NAME"
+      name: sortByProperty
       in: query
       required: false
     sort:
@@ -460,7 +473,11 @@ components:
     direction:
       schema:
         type: string
-        example: "desc"
+        enum:
+          - ASC
+          - DESC
+        default: ASC
+        example: "DESC"
       name: sortDirection
       in: query
       required: false
@@ -633,10 +650,16 @@ components:
         - firstName
         - lastName
         - email
+        - document
         - phone
+        - birthDate
+        - loyaltyPoints
+        - registeredAt
+        - archivedAt
+        - promotionNotificationsAllowed
         - archived
       properties:
-        id: 
+        id:
           type: string
           example: "380d7e70-7942-4b8d-a0e9-b93d79aa6745"
         firstName:
@@ -648,9 +671,30 @@ components:
         email:
           type: string
           example: "johndoe@email.com"
+        document:
+          type: string
+          example: "12345"
         phone:
           type: string
           example: "1191234564"
+        birthDate:
+          type: string
+          format: date
+          example: "1991-07-05"
+        loyaltyPoints:
+          type: number
+          example: 10
+        registeredAt:
+          type: string
+          format: date-time
+          example: "2024-04-04T00:12:45Z"
+        archivedAt:
+          type: string
+          format: date-time
+          example: "2024-04-04T00:12:45Z"
+        promotionNotificationsAllowed:
+          type: boolean
+          example: false
         archived:
           type: boolean
           example: false
