@@ -501,7 +501,7 @@ components:
             $ref: "#/components/schemas/ProblemDetail"
           example:
             status: 400
-            type: "/erros/invalid-fields"
+            type: "/errors/invalid-fields"
             title: "Invalid fields"
             detail: "One or more fields are invalid"
             fields:
@@ -788,7 +788,7 @@ components:
           example: 400
         type:
           type: string
-          example: "/erros/invalid-fields"
+          example: "/errors/invalid-fields"
         title:
           type: string
           example: "Invalid fields"
