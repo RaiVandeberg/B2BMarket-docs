@@ -1053,6 +1053,7 @@ components:
         - lastName
         - document
         - phone
+        - email
         - address
       properties:
         firstName:
@@ -1071,7 +1072,11 @@ components:
           type: string
           example: "5511912341234"
           nullable: false
-        address: 
+        email:
+          type: string
+          example: "johndoe@email.com"
+          nullable: false
+        address:
           $ref: "#/components/schemas/Address"
     Shipping:
       type: object
