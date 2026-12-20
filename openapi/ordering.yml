@@ -190,6 +190,10 @@ paths:
           $ref: "#/components/responses/UnprocessableEntity"
         500:
           $ref: "#/components/responses/InternalError"
+        502:
+          $ref: "#/components/responses/BadGateway"
+        504:
+          $ref: "#/components/responses/GatewayTimeout"
     get:
       description: List orders
       tags:
@@ -378,6 +382,10 @@ paths:
           $ref: "#/components/responses/UnprocessableEntity"
         500:
           $ref: "#/components/responses/InternalError"
+        502:
+          $ref: "#/components/responses/BadGateway"
+        504:
+          $ref: "#/components/responses/GatewayTimeout"
     get:
       parameters:
         - schema:
@@ -543,6 +551,28 @@ components:
             type: "/errors/internal"
             title: "Internal Server Error"
             detail: "An unexpected internal error occurred"
+    BadGateway:
+      description: Bad Gateway
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetail"
+          example:
+            status: 502
+            type: "/errors/bad-gateway"
+            title: "Bad Gateway"
+            detail: "Product Catalog API Bad Gateway"
+    GatewayTimeout:
+      description: Gateway Timeout
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetail"
+          example:
+            status: 504
+            type: "/errors/gateway-timeout"
+            title: "Gateway Timeout"
+            detail: "Product Catalog API Timeout"
   schemas:
     Customer:
       type: object
